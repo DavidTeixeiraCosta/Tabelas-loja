@@ -5,43 +5,88 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <title>Tabelas C7</title>
     <style>
+        :root {
+            --bg-primary: #f4f4f4;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f1f1f1;
+            --bg-elevated: #fafafa;
+            --bg-input: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #777777;
+            --border-color: #dddddd;
+            --border-strong: #cccccc;
+            --row-even: #f9f9f9;
+            --admin-bg: #f0f0f0;
+            --holiday-bg: #fff3e0;
+            --card-border: #eeeeee;
+            --item-border: #dddddd;
+            --modal-overlay: rgba(0,0,0,0.5);
+            --shadow: rgba(0,0,0,0.1);
+            --shadow-strong: rgba(0,0,0,0.2);
+            --orange: #f57c00;
+            --orange-dark: #e65100;
+            --red: #dc3545;
+            --red-dark: #bd2130;
+            --green: #28a745;
+            --green-dark: #218838;
+        }
+        body.dark {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --bg-tertiary: #2a2a2a;
+            --bg-elevated: #252525;
+            --bg-input: #2a2a2a;
+            --text-primary: #e0e0e0;
+            --text-secondary: #aaaaaa;
+            --border-color: #3a3a3a;
+            --border-strong: #4a4a4a;
+            --row-even: #1a1a1a;
+            --admin-bg: #2a2a2a;
+            --holiday-bg: #3a2f1a;
+            --card-border: #333333;
+            --item-border: #444444;
+            --modal-overlay: rgba(0,0,0,0.75);
+            --shadow: rgba(0,0,0,0.35);
+            --shadow-strong: rgba(0,0,0,0.55);
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f4f4f4; color: #333; }
+        body { background-color: var(--bg-primary); color: var(--text-primary); transition: background-color 0.3s, color 0.3s; }
         .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
         .header {
-            background-color: #f57c00;
+            background-color: var(--orange);
             color: white;
             padding: 20px;
             border-radius: 8px 8px 0 0;
             display: flex;
             align-items: center;
             gap: 20px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            box-shadow: 0 2px 5px var(--shadow-strong);
             flex-wrap: wrap;
         }
         .logo {
-            background-color: white;
-            color: #f57c00;
+            background-color: var(--bg-secondary);
+            color: var(--orange);
             font-weight: bold;
             font-size: 24px;
             padding: 10px 20px;
             border-radius: 8px;
             border: 2px solid black;
         }
+        body.dark .logo { border-color: #555; }
         .user-info {
             margin-left: auto;
             display: flex;
             align-items: center;
             gap: 15px;
-            background-color: rgba(0,0,0,0.1);
+            background-color: rgba(0,0,0,0.15);
             padding: 8px 15px;
             border-radius: 30px;
             flex-wrap: wrap;
         }
         .btn {
-            background-color: white;
-            color: #f57c00;
-            border: 2px solid #f57c00;
+            background-color: var(--bg-secondary);
+            color: var(--orange);
+            border: 2px solid var(--orange);
             padding: 8px 16px;
             border-radius: 5px;
             cursor: pointer;
@@ -49,11 +94,11 @@
             transition: 0.3s;
             font-size: 14px;
         }
-        .btn:hover { background-color: #f57c00; color: white; }
-        .btn-danger { background-color: #dc3545; color: white; border-color: #bd2130; }
-        .btn-danger:hover { background-color: #bd2130; }
-        .btn-success { background-color: #28a745; color: white; border-color: #218838; }
-        .btn-success:hover { background-color: #218838; }
+        .btn:hover { background-color: var(--orange); color: white; }
+        .btn-danger { background-color: var(--red); color: white; border-color: var(--red-dark); }
+        .btn-danger:hover { background-color: var(--red-dark); }
+        .btn-success { background-color: var(--green); color: white; border-color: var(--green-dark); }
+        .btn-success:hover { background-color: var(--green-dark); }
         .login-screen {
             display: flex;
             justify-content: center;
@@ -63,41 +108,43 @@
             flex-wrap: wrap;
         }
         .login-card {
-            background: white;
+            background: var(--bg-secondary);
             border-radius: 10px;
             padding: 30px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 15px var(--shadow-strong);
             width: 300px;
-            border-top: 5px solid #f57c00;
+            border-top: 5px solid var(--orange);
         }
         .login-card h2 {
             margin-bottom: 20px;
-            color: #f57c00;
-            border-bottom: 2px solid #f57c00;
+            color: var(--orange);
+            border-bottom: 2px solid var(--orange);
             padding-bottom: 10px;
         }
         .login-card select, .login-card input {
             width: 100%;
             padding: 10px;
             margin: 10px 0;
-            border: 1px solid #ddd;
+            border: 1px solid var(--border-color);
             border-radius: 5px;
+            background: var(--bg-input);
+            color: var(--text-primary);
         }
         .login-card button {
             width: 100%;
             padding: 10px;
-            background-color: #f57c00;
+            background-color: var(--orange);
             color: white;
             border: none;
             border-radius: 5px;
             font-weight: bold;
             cursor: pointer;
         }
-        .login-card button:hover { background-color: #e65100; }
+        .login-card button:hover { background-color: var(--orange-dark); }
         .tabs {
             display: flex;
-            background-color: white;
-            border-bottom: 3px solid #f57c00;
+            background-color: var(--bg-secondary);
+            border-bottom: 3px solid var(--orange);
             margin-top: 20px;
             flex-wrap: wrap;
             overflow-x: auto;
@@ -107,20 +154,21 @@
             padding: 12px 25px;
             cursor: pointer;
             font-weight: bold;
-            background-color: #f1f1f1;
-            border: 1px solid #ccc;
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
             border-bottom: none;
             margin-right: 5px;
             border-radius: 5px 5px 0 0;
             font-size: 14px;
             white-space: nowrap;
         }
-        .tab.active { background-color: #f57c00; color: white; border-color: #f57c00; }
+        .tab.active { background-color: var(--orange); color: white; border-color: var(--orange); }
         .panel {
-            background-color: white;
+            background-color: var(--bg-secondary);
             padding: 20px;
             border-radius: 0 0 8px 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 10px var(--shadow);
             display: none;
             overflow-x: auto;
         }
@@ -136,42 +184,43 @@
             min-width: 500px;
         }
         th {
-            background-color: #f57c00;
+            background-color: var(--orange);
             color: white;
             padding: 12px;
             font-weight: bold;
         }
         td, th {
-            border: 1px solid #ddd;
+            border: 1px solid var(--border-color);
             padding: 10px;
             text-align: left;
         }
-        tr:nth-child(even) { background-color: #f9f9f9; }
+        td { color: var(--text-primary); }
+        tr:nth-child(even) { background-color: var(--row-even); }
         .action-buttons {
             display: flex;
             gap: 5px;
             flex-wrap: wrap;
         }
         .admin-controls {
-            background-color: #f0f0f0;
+            background-color: var(--admin-bg);
             padding: 15px;
             border-radius: 5px;
             margin-bottom: 20px;
             display: flex;
             gap: 10px;
             align-items: center;
-            border-left: 5px solid #f57c00;
+            border-left: 5px solid var(--orange);
             flex-wrap: wrap;
         }
         .holiday-list {
-            background-color: #fff3e0;
+            background-color: var(--holiday-bg);
             padding: 15px;
             border-radius: 5px;
             margin: 20px 0;
         }
         .holiday-item {
             display: inline-block;
-            background-color: #f57c00;
+            background-color: var(--orange);
             color: white;
             padding: 5px 10px;
             border-radius: 20px;
@@ -188,22 +237,26 @@
         }
         input, select, textarea {
             padding: 8px;
-            border: 1px solid #ccc;
+            border: 1px solid var(--border-color);
             border-radius: 4px;
             width: 100%;
+            background: var(--bg-input);
+            color: var(--text-primary);
+            font-family: inherit;
         }
         textarea { resize: vertical; min-height: 60px; }
         .modal {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(0,0,0,0.5);
+            background-color: var(--modal-overlay);
             justify-content: center;
             align-items: center;
             z-index: 1000;
         }
         .modal-content {
-            background-color: white;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
             padding: 30px;
             border-radius: 8px;
             width: 400px;
@@ -211,7 +264,7 @@
         }
         .modal-content h3 {
             margin-bottom: 20px;
-            color: #f57c00;
+            color: var(--orange);
         }
         .modal-content input, .modal-content select, .modal-content textarea {
             width: 100%;
@@ -226,7 +279,7 @@
         .footer {
             text-align: center;
             margin-top: 30px;
-            color: #777;
+            color: var(--text-secondary);
         }
 
         /* Estilos para cards de lembretes e afazeres */
@@ -237,11 +290,11 @@
             margin-top: 20px;
         }
         .card {
-            background: white;
+            background: var(--bg-secondary);
             border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 12px var(--shadow);
             overflow: hidden;
-            border: 1px solid #eee;
+            border: 1px solid var(--card-border);
             transition: transform 0.2s;
         }
         .card-header {
@@ -283,12 +336,12 @@
         }
         .card-body {
             padding: 16px 18px;
-            background: #fafafa;
+            background: var(--bg-elevated);
         }
         .item-list { list-style: none; }
         .item-list li {
             padding: 8px 0;
-            border-bottom: 1px dashed #ddd;
+            border-bottom: 1px dashed var(--item-border);
             display: flex;
             align-items: flex-start;
             gap: 10px;
@@ -296,7 +349,7 @@
         .item-list li:last-child { border-bottom: none; }
         .item-number {
             font-weight: 700;
-            color: #f57c00;
+            color: var(--orange);
             min-width: 24px;
         }
         .item-text { flex: 1; word-break: break-word; }
@@ -304,27 +357,50 @@
             width: 20px; height: 20px;
             margin-right: 10px;
             cursor: pointer;
-            accent-color: #f57c00;
+            accent-color: var(--orange);
         }
         .task-text { flex: 1; }
-        .task-text.completed { text-decoration: line-through; color: #888; }
+        .task-text.completed { text-decoration: line-through; color: var(--text-secondary); }
 
         .card-header.cotidianos { background-color: #ff9800; color: white; }
         .card-header.atencao { background-color: #ffc107; color: #333; }
         .card-header.afazer { background-color: #f44336; color: white; }
         .card-header.pedidos { background-color: #2196f3; color: white; }
+        .card-header.compras { background-color: #2196f3; color: white; }
 
         .btn-add-card {
             margin-bottom: 20px;
-            background-color: #f57c00;
+            background-color: var(--orange);
             color: white;
             border: none;
             padding: 12px 24px;
             font-size: 1rem;
             border-radius: 40px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px var(--shadow);
             width: auto;
         }
+
+        /* Botão flutuante tema */
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: none;
+            background: var(--orange);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .theme-toggle:hover { transform: scale(1.1); background: var(--orange-dark); }
 
         @media (max-width: 600px) {
             .container { padding: 10px; }
@@ -339,6 +415,7 @@
             .action-buttons { flex-wrap: wrap; }
             .cards-container { grid-template-columns: 1fr; }
             .card-title { font-size: 1.2rem; }
+            .theme-toggle { width: 44px; height: 44px; font-size: 20px; bottom: 15px; right: 15px; }
         }
         @media (max-width: 480px) {
             table { min-width: 100%; }
@@ -348,6 +425,8 @@
     </style>
 </head>
 <body>
+    <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" title="Alternar tema">🌙</button>
+
     <div class="container" id="app">
         <!-- Tela de login -->
         <div id="loginScreen" class="login-screen">
@@ -386,11 +465,11 @@
             <div class="tabs">
                 <div class="tab active" onclick="showTab('loja')">🧹 Loja</div>
                 <div class="tab" onclick="showTab('banheiro')">🧼 Banheiro</div>
-                <div class="tab" onclick="showTab('almoco')">🍽️ Almoço</div>
-                <div class="tab" onclick="showTab('folgas')">📅 Folgas Terçais</div>
+                <div class="tab" onclick="showTab('sabado')">📅 Sábado</div>
+                <div class="tab" onclick="showTab('feriados')" id="holidayTab" style="display: none;">📄 Feriados</div>
                 <div class="tab" onclick="showTab('lembretes')">📋 Lembretes</div>
                 <div class="tab" onclick="showTab('afazeres')">✅ Afazeres</div>
-                <div class="tab" onclick="showTab('feriados')" id="holidayTab" style="display: none;">📄 Feriados</div>
+                <div class="tab" onclick="showTab('compras')">🛒 Compras</div>
             </div>
 
             <!-- Painéis -->
@@ -406,6 +485,7 @@
                     </table>
                 </div>
             </div>
+
             <div id="banheiroPanel" class="panel">
                 <div id="banheiroAdminControls" class="admin-controls" style="display: none;">
                     <button class="btn" onclick="openAddRowModal('banheiro')">➕ Adicionar</button>
@@ -418,51 +498,54 @@
                     </table>
                 </div>
             </div>
-            <div id="almocoPanel" class="panel">
-                <div id="almocoAdminControls" class="admin-controls" style="display: none;">
-                    <button class="btn" onclick="openAddRowModal('almoco')">➕ Adicionar</button>
-                    <button class="btn" onclick="regenerateLunch()">🔄 Regenerar almoço</button>
-                    <button class="btn btn-success" onclick="updateToCurrentDate()">📅 Atualizar para hoje</button>
+
+            <div id="sabadoPanel" class="panel">
+                <div id="sabadoAdminControls" class="admin-controls" style="display: none;">
+                    <button class="btn" onclick="openAddRowModal('sabado')">➕ Adicionar</button>
+                    <button class="btn" onclick="regenerateSabado()">🔄 Regenerar sábados</button>
                 </div>
                 <div class="table-wrapper">
-                    <table id="almocoTable">
-                        <thead><tr><th>Data e Dia</th><th>Compras</th><th>Louças</th><th>Salada</th><th id="almocoActionsHeader" style="display: none;">Ações</th></tr></thead>
+                    <table id="sabadoTable">
+                        <thead><tr><th>Data e Dia</th><th>Atendente 1</th><th>Atendente 2</th><th>Técnico</th><th id="sabadoActionsHeader" style="display: none;">Ações</th></tr></thead>
                         <tbody></tbody>
                     </table>
                 </div>
             </div>
-            <div id="folgasPanel" class="panel">
-                <div id="folgasAdminControls" class="admin-controls" style="display: none;">
-                    <button class="btn" onclick="openAddFolgaModal()">➕ Adicionar folga</button>
+
+            <div id="feriadosPanel" class="panel">
+                <div class="admin-controls">
+                    <h3 style="margin:0; color:var(--orange);">Feriados Nacionais</h3>
+                    <input type="date" id="newHolidayDate">
+                    <button class="btn" onclick="addHoliday()">Adicionar</button>
                 </div>
-                <div class="table-wrapper">
-                    <table id="folgasTable">
-                        <thead><tr><th>Funcionário</th><th>Data</th><th>Observações</th><th id="folgasActionsHeader" style="display: none;">Ações</th></tr></thead>
-                        <tbody></tbody>
-                    </table>
-                </div>
+                <div id="holidayListContainer" class="holiday-list"></div>
+                <p>Os feriados são ignorados na escala da loja (dias sem limpeza).</p>
             </div>
+
             <div id="lembretesPanel" class="panel">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-                    <h2 style="color: #f57c00;">📌 Lembretes</h2>
+                    <h2 style="color: var(--orange);">📌 Lembretes</h2>
                     <button class="btn btn-add-card" onclick="openLembreteModal()">➕ Novo lembrete</button>
                 </div>
                 <div id="lembretesContainer" class="cards-container"></div>
             </div>
+
             <div id="afazeresPanel" class="panel">
                 <div id="afazeresAdminControls" class="admin-controls" style="display: none;">
                     <button class="btn" onclick="openAfazerModal()">➕ Novo card de afazeres</button>
                 </div>
                 <div id="afazeresContainer" class="cards-container"></div>
             </div>
-            <div id="feriadosPanel" class="panel">
-                <div class="admin-controls">
-                    <h3 style="margin:0; color:#f57c00;">Feriados Nacionais</h3>
-                    <input type="date" id="newHolidayDate">
-                    <button class="btn" onclick="addHoliday()">Adicionar</button>
+
+            <div id="comprasPanel" class="panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 10px;">
+                    <h2 style="color: var(--orange);">🛒 Lista de Compras</h2>
+                    <button class="btn btn-add-card" onclick="openCompraModal()">➕ Adicionar item</button>
                 </div>
-                <div id="holidayListContainer" class="holiday-list"></div>
-                <p>Os feriados são ignorados na escala da loja (dias sem limpeza).</p>
+                <p style="color: var(--text-secondary); font-size: 0.9em; margin-bottom: 10px;">
+                    Todos podem adicionar. Apenas quem criou, o Admin ou Talia podem remover.
+                </p>
+                <div id="comprasContainer" class="cards-container"></div>
             </div>
         </div>
 
@@ -478,27 +561,7 @@
                 </div>
             </div>
         </div>
-        <div id="folgaModal" class="modal">
-            <div class="modal-content">
-                <h3 id="folgaModalTitle"></h3>
-                <select id="folgaFuncionario">
-                    <option value="Talia">Talia</option>
-                    <option value="Eddie">Eddie</option>
-                    <option value="Henrique">Henrique</option>
-                    <option value="Riquelme">Riquelme</option>
-                    <option value="Higor">Higor</option>
-                    <option value="Zeneilton">Zeneilton</option>
-                    <option value="Johnathan">Johnathan</option>
-                    <option value="David">David</option>
-                </select>
-                <input type="date" id="folgaData">
-                <textarea id="folgaObservacoes" placeholder="Observações"></textarea>
-                <div class="modal-buttons">
-                    <button class="btn" onclick="closeFolgaModal()">Cancelar</button>
-                    <button class="btn" onclick="saveFolgaModal()">Salvar</button>
-                </div>
-            </div>
-        </div>
+
         <div id="lembreteModal" class="modal">
             <div class="modal-content">
                 <h3 id="lembreteModalTitle"></h3>
@@ -517,6 +580,7 @@
                 </div>
             </div>
         </div>
+
         <div id="afazerModal" class="modal">
             <div class="modal-content">
                 <h3 id="afazerModalTitle"></h3>
@@ -526,6 +590,17 @@
                 <div class="modal-buttons">
                     <button class="btn" onclick="closeAfazerModal()">Cancelar</button>
                     <button class="btn" onclick="saveAfazer()">Salvar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="compraModal" class="modal">
+            <div class="modal-content">
+                <h3>🛒 Adicionar item à lista</h3>
+                <input type="text" id="compraItemInput" placeholder="Nome do item" maxlength="80">
+                <div class="modal-buttons">
+                    <button class="btn" onclick="closeCompraModal()">Cancelar</button>
+                    <button class="btn" onclick="saveCompra()">Adicionar</button>
                 </div>
             </div>
         </div>
@@ -540,14 +615,33 @@
 
         // ==================== DADOS ====================
         const funcionarios = ['Talia', 'Eddie', 'Henrique', 'Riquelme', 'Higor', 'Zeneilton', 'Johnathan', 'David'];
-        const storeRotation = ['Eddie', 'Talia', 'Riquelme']; // agora com 3
+        const storeRotation = ['Eddie', 'Talia', 'Riquelme'];
         const bathroomRotation = ['Eddie', 'Talia', 'Riquelme'];
-        const lunchPeople = ['Talia', 'Eddie', 'Riquelme']; // apenas 3
-        const folgaSequence = ['Eddie', 'Johnathan', 'Higor', 'Talia', 'Riquelme', 'Henrique', 'David'];
 
-        let storeData = [], bathroomData = [], lunchData = [], folgasData = [], holidays = [], lembretesData = [], afazeresData = [];
+        // Rodízio de Sábado
+        const saturdayAtendente1Rotation = ['Riquelme', 'Talia', 'Eddie'];
+        const saturdayAtendente2 = 'David';
+        const saturdayTecnicoRotation = ['Higor', 'Johnathan'];
+        const SATURDAY_REFERENCE = '2026-01-03'; // Primeiro sábado de referência (Riquelme / Higor)
+
+        let storeData = [], bathroomData = [], saturdayData = [], holidays = [], lembretesData = [], afazeresData = [], comprasData = [];
         let currentUser = null, isAdmin = false;
-        let modalContext = { type: null, index: null }, folgaModalContext = { index: null }, lembreteEditIndex = null, afazerEditIndex = null;
+        let modalContext = { type: null, index: null }, lembreteEditIndex = null, afazerEditIndex = null;
+
+        // ==================== TEMA ====================
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            document.getElementById('themeToggle').innerText = isDark ? '☀️' : '🌙';
+        }
+        (function initTheme() {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark');
+            }
+            const isDark = document.body.classList.contains('dark');
+            document.getElementById('themeToggle').innerText = isDark ? '☀️' : '🌙';
+        })();
 
         // ==================== CARREGAR / SALVAR ====================
         async function carregarDados() {
@@ -557,29 +651,29 @@
                 const dados = await resposta.json();
                 storeData = dados.record.storeData || [];
                 bathroomData = dados.record.bathroomData || [];
-                // Se os dados antigos tiverem 'descanso', removemos; se não, usamos o que vier
-                lunchData = (dados.record.lunchData || []).map(row => {
-                    return { date: row.date, compras: row.compras, loucas: row.loucas, salada: row.salada };
-                });
-                folgasData = dados.record.folgasData || [];
+                saturdayData = dados.record.saturdayData || [];
                 holidays = dados.record.holidays || [];
                 lembretesData = dados.record.lembretesData || [];
                 afazeresData = dados.record.afazeresData || [];
+                comprasData = dados.record.comprasData || [];
             } catch (erro) {
                 console.warn('Usando dados padrão', erro);
                 gerarDadosPadrao();
             }
-            if (folgasData.length === 0) {
-                folgasData = gerarFolgas('2026-04-28', 4);
+            // Se não existir escala de sábado (primeira vez com a nova versão), gera
+            if (saturdayData.length === 0) {
+                const hoje = new Date().toISOString().split('T')[0];
+                saturdayData = gerarSaturdaySchedule(hoje, 26);
                 salvarDados();
             }
             renderTables();
             renderLembretes();
             renderAfazeres();
+            renderCompras();
         }
 
         async function salvarDados() {
-            const dados = { storeData, bathroomData, lunchData, folgasData, holidays, lembretesData, afazeresData };
+            const dados = { storeData, bathroomData, saturdayData, holidays, lembretesData, afazeresData, comprasData };
             try {
                 const resposta = await fetch(JSONBIN_UPDATE_URL, {
                     method: 'PUT',
@@ -592,154 +686,74 @@
             }
         }
 
-        // ==================== GERAÇÃO DE FOLGAS ====================
-        function gerarFolgas(startDate, ciclos) {
-            const folgas = [];
-            const start = new Date(startDate + 'T12:00:00');
-            let current = new Date(start);
-            for (let i = 0; i < ciclos * folgaSequence.length; i++) {
-                const funcionario = folgaSequence[i % folgaSequence.length];
-                const data = current.toISOString().split('T')[0];
-                folgas.push({ funcionario, data, observacoes: '' });
-                current.setDate(current.getDate() + 7);
-            }
-            return folgas;
-        }
-
-        // ==================== GERAÇÃO DE ESCALAS (TODAS RESPEITAM FOLGAS) ====================
-        function gerarStoreSchedule(start, dias, folgas) {
-            const folgaPorData = new Map(folgas.map(f => [f.data, f.funcionario]));
+        // ==================== GERAÇÃO DE ESCALAS ====================
+        function gerarStoreSchedule(start, dias) {
             const schedule = [];
             let cur = new Date(start + 'T12:00:00');
             const end = new Date(cur);
             end.setDate(end.getDate() + dias);
-            let idx = 0; // começa com Eddie
+            let idx = 0;
 
             while (cur <= end) {
                 const ds = cur.toISOString().split('T')[0];
-                if (!isSunday(ds) && !isHoliday(ds)) {
-                    // Agora sem exceção de sábado: usa a rotação normal
-                    let pessoa = storeRotation[idx];
-
-                    // Verifica se a pessoa está de folga
-                    if (folgaPorData.get(ds) === pessoa) {
-                        let found = false;
-                        for (let i = 1; i < storeRotation.length; i++) {
-                            const candidato = storeRotation[(idx + i) % storeRotation.length];
-                            if (folgaPorData.get(ds) !== candidato) {
-                                pessoa = candidato;
-                                found = true;
-                                break;
-                            }
-                        }
-                        if (!found) pessoa = storeRotation[idx];
-                    } else {
-                        // Avança a rotação para o próximo dia útil (todos os dias que não domingo/feriado)
-                        idx = (idx + 1) % storeRotation.length;
-                    }
-                    schedule.push({ date: ds, person: pessoa });
+                const day = cur.getDay();
+                // Ignora Domingo (0), Sábado (6) e feriados
+                if (day !== 0 && day !== 6 && !isHoliday(ds)) {
+                    schedule.push({ date: ds, person: storeRotation[idx] });
+                    idx = (idx + 1) % storeRotation.length;
                 }
                 cur.setDate(cur.getDate() + 1);
             }
             return schedule;
         }
 
-        function gerarBathroomSchedule(start, weeks, folgas) {
-            const folgaPorData = new Map(folgas.map(f => [f.data, f.funcionario]));
+        function gerarBathroomSchedule(start, weeks) {
             let cur = new Date(start + 'T12:00:00'), end = new Date(cur);
             end.setDate(end.getDate() + weeks * 7);
             let idx = bathroomRotation.indexOf('Riquelme'), schedule = [];
             while (cur <= end) {
-                if (cur.getDay() === 3) {
+                if (cur.getDay() === 3) { // Quarta
                     let ds = cur.toISOString().split('T')[0];
-                    let pessoa = bathroomRotation[idx];
-                    if (folgaPorData.get(ds) === pessoa) {
-                        let encontrado = false;
-                        for (let i = 1; i < bathroomRotation.length; i++) {
-                            let candidato = bathroomRotation[(idx + i) % bathroomRotation.length];
-                            if (folgaPorData.get(ds) !== candidato) {
-                                pessoa = candidato;
-                                encontrado = true;
-                                break;
-                            }
-                        }
-                        if (!encontrado) pessoa = bathroomRotation[idx];
-                    } else {
-                        idx = (idx + 1) % bathroomRotation.length;
-                    }
-                    schedule.push({ date: ds, person: pessoa });
+                    schedule.push({ date: ds, person: bathroomRotation[idx] });
+                    idx = (idx + 1) % bathroomRotation.length;
                 }
                 cur.setDate(cur.getDate() + 1);
             }
             return schedule;
         }
 
-        function gerarLunchSchedule(start, folgas) {
-            const folgaPorData = new Map(folgas.map(f => [f.data, f.funcionario]));
-            let cur = new Date(start + 'T12:00:00'), end = new Date(cur);
-            end.setMonth(end.getMonth() + 6);
-            let base = ['Compras', 'Louças', 'Salada'];
-            let funcs = [...base];
-            let ref = new Date('2026-02-21T12:00:00');
-            let diff = Math.round((cur - ref) / (7 * 24 * 60 * 60 * 1000));
-            if (diff < 0) diff = 0;
-            for (let i = 0; i < diff; i++) {
-                funcs = [funcs[2], funcs[0], funcs[1]];
-            }
+        function gerarSaturdaySchedule(start, weeks) {
+            const schedule = [];
+            let cur = new Date(start + 'T12:00:00');
+            // Avança até o próximo sábado
+            while (cur.getDay() !== 6) cur.setDate(cur.getDate() + 1);
+            const end = new Date(cur);
+            end.setDate(end.getDate() + weeks * 7);
 
-            let schedule = [], tmp = new Date(cur);
-            let saturdayCount = 0;
+            const ref = new Date(SATURDAY_REFERENCE + 'T12:00:00');
 
-            while (tmp <= end) {
-                let ds = tmp.toISOString().split('T')[0];
-                let dayOfWeek = tmp.getDay();
+            while (cur <= end) {
+                const ds = cur.toISOString().split('T')[0];
+                const weeksSinceRef = Math.round((cur - ref) / (7 * 24 * 60 * 60 * 1000));
+                const idxA1 = ((weeksSinceRef % saturdayAtendente1Rotation.length) + saturdayAtendente1Rotation.length) % saturdayAtendente1Rotation.length;
+                const idxTec = ((weeksSinceRef % saturdayTecnicoRotation.length) + saturdayTecnicoRotation.length) % saturdayTecnicoRotation.length;
 
-                function evitarFolga(nome) {
-                    if (folgaPorData.get(ds) === nome) {
-                        for (let alt of lunchPeople) {
-                            if (alt !== nome && folgaPorData.get(ds) !== alt) {
-                                return alt;
-                            }
-                        }
-                        return nome;
-                    }
-                    return nome;
-                }
-
-                let compras, loucas, salada;
-
-                if (dayOfWeek === 6) {
-                    const shift = saturdayCount % 3;
-                    const atribuicoes = [
-                        { compras: 'Eddie', loucas: 'Talia', salada: 'Riquelme' },
-                        { compras: 'Talia', loucas: 'Riquelme', salada: 'Eddie' },
-                        { compras: 'Riquelme', loucas: 'Eddie', salada: 'Talia' }
-                    ];
-                    let atr = atribuicoes[shift];
-                    compras = evitarFolga(atr.compras);
-                    loucas = evitarFolga(atr.loucas);
-                    salada = evitarFolga(atr.salada);
-                    saturdayCount++;
-                } else {
-                    compras = evitarFolga(lunchPeople[funcs.indexOf('Compras')]);
-                    loucas = evitarFolga(lunchPeople[funcs.indexOf('Louças')]);
-                    salada = evitarFolga(lunchPeople[funcs.indexOf('Salada')]);
-                }
-
-                let row = { date: ds, compras, loucas, salada };
-                schedule.push(row);
-
-                tmp.setDate(tmp.getDate() + 7);
-                funcs = [funcs[2], funcs[0], funcs[1]];
+                schedule.push({
+                    date: ds,
+                    atendente1: saturdayAtendente1Rotation[idxA1],
+                    atendente2: saturdayAtendente2,
+                    tecnico: saturdayTecnicoRotation[idxTec]
+                });
+                cur.setDate(cur.getDate() + 7);
             }
             return schedule;
         }
 
         function gerarDadosPadrao() {
-            folgasData = gerarFolgas('2026-04-28', 4);
-            storeData = gerarStoreSchedule('2026-04-28', 90, folgasData);
-            bathroomData = gerarBathroomSchedule('2026-04-28', 26, folgasData);
-            lunchData = gerarLunchSchedule('2026-04-25', folgasData);
+            const hoje = new Date().toISOString().split('T')[0];
+            storeData = gerarStoreSchedule(hoje, 90);
+            bathroomData = gerarBathroomSchedule(hoje, 26);
+            saturdayData = gerarSaturdaySchedule(hoje, 26);
             holidays = [
                 '2026-01-01', '2026-02-16', '2026-02-17', '2026-04-03', '2026-04-21',
                 '2026-05-01', '2026-06-04', '2026-09-07', '2026-10-12', '2026-11-02',
@@ -752,20 +766,27 @@
             afazeresData = [
                 { titulo: 'Limpeza geral', tarefas: [{ texto: 'Varrer loja', feito: false }, { texto: 'Limpar vidros', feito: true }] }
             ];
+            comprasData = [];
         }
 
         // Helpers
-        function isSunday(d) { return new Date(d + 'T12:00:00').getDay() === 0; }
         function isHoliday(d) { return holidays.includes(d); }
 
         // ==================== RENDERIZAÇÃO ====================
-        function renderTables() { renderLoja(); renderBanheiro(); renderAlmoco(); renderFolgas(); renderHolidays(); }
+        function renderTables() {
+            renderLoja();
+            renderBanheiro();
+            renderSabado();
+            renderHolidays();
+        }
+
         function formatDateWithWeekday(d) {
             let dt = new Date(d + 'T12:00:00');
             let wd = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
             let [y, m, dia] = d.split('-');
             return `${dia}/${m}/${y} - ${wd[dt.getDay()]}`;
         }
+
         function renderLoja() {
             let tbody = document.querySelector('#lojaTable tbody'); tbody.innerHTML = '';
             storeData.forEach((item, idx) => {
@@ -776,6 +797,7 @@
             });
             document.getElementById('lojaActionsHeader').style.display = isAdmin ? 'table-cell' : 'none';
         }
+
         function renderBanheiro() {
             let tbody = document.querySelector('#banheiroTable tbody'); tbody.innerHTML = '';
             bathroomData.forEach((item, idx) => {
@@ -786,27 +808,18 @@
             });
             document.getElementById('banheiroActionsHeader').style.display = isAdmin ? 'table-cell' : 'none';
         }
-        function renderAlmoco() {
-            let tbody = document.querySelector('#almocoTable tbody'); tbody.innerHTML = '';
-            lunchData.forEach((item, idx) => {
+
+        function renderSabado() {
+            let tbody = document.querySelector('#sabadoTable tbody'); tbody.innerHTML = '';
+            saturdayData.forEach((item, idx) => {
                 let tr = document.createElement('tr');
-                tr.innerHTML = `<td>${formatDateWithWeekday(item.date)}</td><td>${item.compras}</td><td>${item.loucas}</td><td>${item.salada}</td>`;
-                if (isAdmin) tr.innerHTML += `<td class="action-buttons"><button class="btn" onclick="editRow('almoco',${idx})">✏️</button><button class="btn btn-danger" onclick="deleteRow('almoco',${idx})">🗑️</button></td>`;
+                tr.innerHTML = `<td>${formatDateWithWeekday(item.date)}</td><td>${item.atendente1}</td><td>${item.atendente2}</td><td>${item.tecnico}</td>`;
+                if (isAdmin) tr.innerHTML += `<td class="action-buttons"><button class="btn" onclick="editRow('sabado',${idx})">✏️</button><button class="btn btn-danger" onclick="deleteRow('sabado',${idx})">🗑️</button></td>`;
                 tbody.appendChild(tr);
             });
-            document.getElementById('almocoActionsHeader').style.display = isAdmin ? 'table-cell' : 'none';
+            document.getElementById('sabadoActionsHeader').style.display = isAdmin ? 'table-cell' : 'none';
         }
-        function renderFolgas() {
-            let tbody = document.querySelector('#folgasTable tbody'); tbody.innerHTML = '';
-            folgasData.forEach((item, idx) => {
-                let tr = document.createElement('tr');
-                let dataFormatada = item.data ? formatDateWithWeekday(item.data).split(' - ')[0] : '';
-                tr.innerHTML = `<td>${item.funcionario}</td><td>${dataFormatada}</td><td>${item.observacoes || ''}</td>`;
-                if (isAdmin) tr.innerHTML += `<td class="action-buttons"><button class="btn" onclick="marcarConcluida(${idx})">✅</button><button class="btn" onclick="editFolga(${idx})">✏️</button><button class="btn btn-danger" onclick="deleteFolga(${idx})">🗑️</button></td>`;
-                tbody.appendChild(tr);
-            });
-            document.getElementById('folgasActionsHeader').style.display = isAdmin ? 'table-cell' : 'none';
-        }
+
         function renderHolidays() {
             let cont = document.getElementById('holidayListContainer'); cont.innerHTML = '';
             holidays.sort().forEach(d => {
@@ -815,14 +828,14 @@
                 cont.appendChild(s);
             });
         }
+
         function renderLembretes() {
             let container = document.getElementById('lembretesContainer'); container.innerHTML = '';
             lembretesData.forEach((lembrete, index) => {
                 const podeEditar = isAdmin || (currentUser && currentUser.nome === lembrete.criador);
                 const card = document.createElement('div'); card.className = 'card';
-                const headerClass = lembrete.classificacao;
                 card.innerHTML = `
-                    <div class="card-header ${headerClass}">
+                    <div class="card-header ${lembrete.classificacao}">
                         <div class="card-header-left">
                             <span class="card-title">${lembrete.titulo}</span>
                             <span class="card-creator">👤 ${lembrete.criador}</span>
@@ -842,6 +855,7 @@
                 container.appendChild(card);
             });
         }
+
         function renderAfazeres() {
             let container = document.getElementById('afazeresContainer'); container.innerHTML = '';
             afazeresData.forEach((afazer, cardIdx) => {
@@ -867,6 +881,32 @@
             document.getElementById('afazeresAdminControls').style.display = isAdmin ? 'flex' : 'none';
         }
 
+        function renderCompras() {
+            const container = document.getElementById('comprasContainer');
+            container.innerHTML = '';
+            if (comprasData.length === 0) {
+                container.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color: var(--text-secondary); padding: 30px;">🛒 Nenhum item na lista ainda. Clique em "Adicionar item" para começar.</p>`;
+                return;
+            }
+            comprasData.forEach((compra, index) => {
+                const podeApagar = isAdmin
+                    || (currentUser && currentUser.nome === compra.criador)
+                    || (currentUser && currentUser.nome === 'Talia');
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-header compras">
+                        <div class="card-header-left">
+                            <span class="card-title" style="font-size: 1.1rem;">🛒 ${compra.item}</span>
+                            <span class="card-creator" style="font-size: 0.8rem;">Adicionado por: ${compra.criador}</span>
+                        </div>
+                        ${podeApagar ? `<div class="card-actions"><button class="btn-icon" onclick="deleteCompra(${index})" title="Remover">🗑️</button></div>` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
         // ==================== LOGIN ====================
         window.loginEmployee = function() {
             let name = document.getElementById('employeeSelect').value;
@@ -888,15 +928,11 @@
             document.getElementById('mainPanel').style.display = 'block';
             document.getElementById('userDisplay').innerText = `Olá, ${currentUser.nome} (${currentUser.tipo === 'admin' ? 'Admin' : 'Funcionário'})`;
             document.querySelectorAll('.admin-controls').forEach(el => {
-                if (el.id === 'folgasAdminControls' || el.id === 'afazeresAdminControls') {
-                    el.style.display = isAdmin ? 'flex' : 'none';
-                } else {
-                    el.style.display = isAdmin ? 'flex' : 'none';
-                }
+                el.style.display = isAdmin ? 'flex' : 'none';
             });
             document.getElementById('holidayTab').style.display = isAdmin ? 'block' : 'none';
             if (!isAdmin) document.getElementById('feriadosPanel').classList.remove('active');
-            renderTables(); renderLembretes(); renderAfazeres();
+            renderTables(); renderLembretes(); renderAfazeres(); renderCompras();
         }
         window.logout = function() {
             currentUser = null; isAdmin = false;
@@ -904,6 +940,11 @@
             document.getElementById('mainPanel').style.display = 'none';
             document.getElementById('employeeSelect').value = '';
             document.getElementById('adminPassword').value = '';
+            // Restaura aba Loja como padrão
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.querySelector(`.tab[onclick="showTab('loja')"]`).classList.add('active');
+            document.getElementById('lojaPanel').classList.add('active');
         };
         window.showTab = function(tab) {
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -912,16 +953,20 @@
             document.getElementById(tab + 'Panel').classList.add('active');
         };
 
-        // ==================== CRUD ESCALAS ====================
+        // ==================== CRUD ESCALAS (Loja, Banheiro, Sábado) ====================
         window.openAddRowModal = function(type) {
-            document.getElementById('modalTitle').innerText = 'Adicionar - ' + (type === 'loja' ? 'Loja' : type === 'banheiro' ? 'Banheiro' : 'Almoço');
+            const titles = { loja: 'Loja', banheiro: 'Banheiro', sabado: 'Sábado' };
+            document.getElementById('modalTitle').innerText = 'Adicionar - ' + titles[type];
             document.getElementById('modalDate').value = '';
             let fields = document.getElementById('modalFields');
-            if (type === 'almoco') {
+            if (type === 'sabado') {
                 fields.innerHTML = `
-                    <select id="modalCompras">${funcionarios.map(f => `<option>${f}</option>`).join('')}</select>
-                    <select id="modalLoucas">${funcionarios.map(f => `<option>${f}</option>`).join('')}</select>
-                    <select id="modalSalada">${funcionarios.map(f => `<option>${f}</option>`).join('')}</select>
+                    <label style="display:block; margin-top:12px; font-size:0.9em;">Atendente 1</label>
+                    <select id="modalA1">${saturdayAtendente1Rotation.map(f => `<option>${f}</option>`).join('')}</select>
+                    <label style="display:block; margin-top:12px; font-size:0.9em;">Atendente 2</label>
+                    <select id="modalA2">${funcionarios.map(f => `<option ${f === 'David' ? 'selected' : ''}>${f}</option>`).join('')}</select>
+                    <label style="display:block; margin-top:12px; font-size:0.9em;">Técnico</label>
+                    <select id="modalTec">${saturdayTecnicoRotation.map(f => `<option>${f}</option>`).join('')}</select>
                 `;
             } else {
                 fields.innerHTML = `<select id="modalPerson">${funcionarios.map(f => `<option>${f}</option>`).join('')}</select>`;
@@ -929,19 +974,24 @@
             modalContext = { type, index: null };
             document.getElementById('modal').style.display = 'flex';
         };
+
         window.editRow = function(type, index) {
             let item;
             if (type === 'loja') item = storeData[index];
             else if (type === 'banheiro') item = bathroomData[index];
-            else item = lunchData[index];
-            document.getElementById('modalTitle').innerText = 'Editar - ' + (type === 'loja' ? 'Loja' : type === 'banheiro' ? 'Banheiro' : 'Almoço');
+            else if (type === 'sabado') item = saturdayData[index];
+            const titles = { loja: 'Loja', banheiro: 'Banheiro', sabado: 'Sábado' };
+            document.getElementById('modalTitle').innerText = 'Editar - ' + titles[type];
             document.getElementById('modalDate').value = item.date;
             let fields = document.getElementById('modalFields');
-            if (type === 'almoco') {
+            if (type === 'sabado') {
                 fields.innerHTML = `
-                    <select id="modalCompras">${funcionarios.map(f => `<option ${f === item.compras ? 'selected' : ''}>${f}</option>`).join('')}</select>
-                    <select id="modalLoucas">${funcionarios.map(f => `<option ${f === item.loucas ? 'selected' : ''}>${f}</option>`).join('')}</select>
-                    <select id="modalSalada">${funcionarios.map(f => `<option ${f === item.salada ? 'selected' : ''}>${f}</option>`).join('')}</select>
+                    <label style="display:block; margin-top:12px; font-size:0.9em;">Atendente 1</label>
+                    <select id="modalA1">${funcionarios.map(f => `<option ${f === item.atendente1 ? 'selected' : ''}>${f}</option>`).join('')}</select>
+                    <label style="display:block; margin-top:12px; font-size:0.9em;">Atendente 2</label>
+                    <select id="modalA2">${funcionarios.map(f => `<option ${f === item.atendente2 ? 'selected' : ''}>${f}</option>`).join('')}</select>
+                    <label style="display:block; margin-top:12px; font-size:0.9em;">Técnico</label>
+                    <select id="modalTec">${funcionarios.map(f => `<option ${f === item.tecnico ? 'selected' : ''}>${f}</option>`).join('')}</select>
                 `;
             } else {
                 fields.innerHTML = `<select id="modalPerson">${funcionarios.map(f => `<option ${f === item.person ? 'selected' : ''}>${f}</option>`).join('')}</select>`;
@@ -949,25 +999,30 @@
             modalContext = { type, index };
             document.getElementById('modal').style.display = 'flex';
         };
+
         window.deleteRow = function(type, index) {
             if (!confirm('Remover esta linha?')) return;
             if (type === 'loja') storeData.splice(index, 1);
             else if (type === 'banheiro') bathroomData.splice(index, 1);
-            else lunchData.splice(index, 1);
+            else if (type === 'sabado') saturdayData.splice(index, 1);
             salvarDados(); renderTables();
         };
+
         window.closeModal = () => document.getElementById('modal').style.display = 'none';
+
         window.saveModal = function() {
             let date = document.getElementById('modalDate').value;
             if (!date) { alert('Data obrigatória'); return; }
             let { type, index } = modalContext;
-            if (type === 'almoco') {
-                let compras = document.getElementById('modalCompras').value;
-                let loucas = document.getElementById('modalLoucas').value;
-                let salada = document.getElementById('modalSalada').value;
-                let newRow = { date, compras, loucas, salada };
-                if (index !== null) lunchData[index] = newRow;
-                else lunchData.push(newRow);
+
+            if (type === 'sabado') {
+                let atendente1 = document.getElementById('modalA1').value;
+                let atendente2 = document.getElementById('modalA2').value;
+                let tecnico = document.getElementById('modalTec').value;
+                let newRow = { date, atendente1, atendente2, tecnico };
+                if (index !== null) saturdayData[index] = newRow;
+                else saturdayData.push(newRow);
+                saturdayData.sort((a, b) => a.date.localeCompare(b.date));
             } else {
                 let person = document.getElementById('modalPerson').value;
                 let newRow = { date, person };
@@ -978,55 +1033,13 @@
                     if (type === 'loja') storeData.push(newRow);
                     else bathroomData.push(newRow);
                 }
+                if (type === 'loja') storeData.sort((a, b) => a.date.localeCompare(b.date));
+                if (type === 'banheiro') bathroomData.sort((a, b) => a.date.localeCompare(b.date));
             }
-            if (type === 'loja') storeData.sort((a, b) => a.date.localeCompare(b.date));
-            if (type === 'banheiro') bathroomData.sort((a, b) => a.date.localeCompare(b.date));
-            if (type === 'almoco') lunchData.sort((a, b) => a.date.localeCompare(b.date));
             salvarDados(); renderTables(); closeModal();
         };
 
-        // ==================== CRUD FOLGAS ====================
-        window.openAddFolgaModal = function() {
-            document.getElementById('folgaModalTitle').innerText = 'Adicionar folga';
-            document.getElementById('folgaFuncionario').value = 'Talia';
-            document.getElementById('folgaData').value = '';
-            document.getElementById('folgaObservacoes').value = '';
-            folgaModalContext.index = null;
-            document.getElementById('folgaModal').style.display = 'flex';
-        };
-        window.editFolga = function(index) {
-            let item = folgasData[index];
-            document.getElementById('folgaModalTitle').innerText = 'Editar folga';
-            document.getElementById('folgaFuncionario').value = item.funcionario;
-            document.getElementById('folgaData').value = item.data;
-            document.getElementById('folgaObservacoes').value = item.observacoes || '';
-            folgaModalContext.index = index;
-            document.getElementById('folgaModal').style.display = 'flex';
-        };
-        window.deleteFolga = function(index) {
-            if (!confirm('Remover esta folga?')) return;
-            folgasData.splice(index, 1);
-            salvarDados(); renderFolgas();
-        };
-        window.marcarConcluida = function(index) {
-            let item = folgasData[index];
-            if (!item.observacoes?.startsWith('✅')) item.observacoes = '✅ ' + (item.observacoes || '');
-            salvarDados(); renderFolgas();
-        };
-        window.closeFolgaModal = () => document.getElementById('folgaModal').style.display = 'none';
-        window.saveFolgaModal = function() {
-            let funcionario = document.getElementById('folgaFuncionario').value;
-            let data = document.getElementById('folgaData').value;
-            let observacoes = document.getElementById('folgaObservacoes').value;
-            if (!funcionario || !data) { alert('Funcionário e data obrigatórios'); return; }
-            let nova = { funcionario, data, observacoes };
-            if (folgaModalContext.index !== null) folgasData[folgaModalContext.index] = nova;
-            else folgasData.push(nova);
-            folgasData.sort((a, b) => a.data.localeCompare(b.data));
-            salvarDados(); renderFolgas(); closeFolgaModal();
-        };
-
-        // ==================== LEMBRETES E AFAZERES ====================
+        // ==================== LEMBRETES ====================
         window.openLembreteModal = function() {
             document.getElementById('lembreteModalTitle').innerText = 'Novo lembrete';
             document.getElementById('lembreteTitulo').value = '';
@@ -1063,6 +1076,8 @@
             else lembretesData.push(novo);
             salvarDados(); renderLembretes(); closeLembreteModal();
         };
+
+        // ==================== AFAZERES ====================
         window.openAfazerModal = function() {
             document.getElementById('afazerModalTitle').innerText = 'Novo card de afazeres';
             document.getElementById('afazerTitulo').value = '';
@@ -1105,6 +1120,25 @@
             salvarDados(); renderAfazeres();
         };
 
+        // ==================== LISTA DE COMPRAS ====================
+        window.openCompraModal = function() {
+            document.getElementById('compraItemInput').value = '';
+            document.getElementById('compraModal').style.display = 'flex';
+            setTimeout(() => document.getElementById('compraItemInput').focus(), 100);
+        };
+        window.closeCompraModal = () => document.getElementById('compraModal').style.display = 'none';
+        window.saveCompra = function() {
+            const item = document.getElementById('compraItemInput').value.trim();
+            if (!item) { alert('Digite o nome do item'); return; }
+            comprasData.push({ item, criador: currentUser.nome });
+            salvarDados(); renderCompras(); closeCompraModal();
+        };
+        window.deleteCompra = function(index) {
+            if (!confirm('Remover este item da lista?')) return;
+            comprasData.splice(index, 1);
+            salvarDados(); renderCompras();
+        };
+
         // ==================== FERIADOS / REGENERAR ====================
         window.addHoliday = function() {
             let d = document.getElementById('newHolidayDate').value;
@@ -1118,43 +1152,25 @@
             salvarDados(); renderHolidays();
         };
         window.regenerateStore = function() {
-            if (!confirm('Recriar escala da loja a partir de hoje, respeitando folgas?')) return;
+            if (!confirm('Recriar escala da loja a partir de hoje (sem sábados/domingos/feriados)?')) return;
             let hoje = new Date().toISOString().split('T')[0];
-            storeData = gerarStoreSchedule(hoje, 90, folgasData);
+            storeData = gerarStoreSchedule(hoje, 90);
             salvarDados(); renderTables();
         };
         window.regenerateBathroom = function() {
             if (!confirm('Recriar escala do banheiro?')) return;
             let hoje = new Date().toISOString().split('T')[0];
-            bathroomData = gerarBathroomSchedule(hoje, 26, folgasData);
+            bathroomData = gerarBathroomSchedule(hoje, 26);
             salvarDados(); renderTables();
         };
-        window.regenerateLunch = function() {
-            if (!confirm('Recriar escala do almoço?')) return;
-            let hoje = new Date();
-            let diaSemana = hoje.getDay();
-            let diff = (6 - diaSemana + 7) % 7 || 7;
-            let primeiroSabado = new Date(hoje);
-            primeiroSabado.setDate(hoje.getDate() + diff);
-            let start = primeiroSabado.toISOString().split('T')[0];
-            lunchData = gerarLunchSchedule(start, folgasData);
-            salvarDados(); renderTables();
-        };
-        window.updateToCurrentDate = function() {
-            if (!confirm('Atualizar todas as escalas para a data de hoje?')) return;
+        window.regenerateSabado = function() {
+            if (!confirm('Recriar escala dos sábados a partir do próximo sábado?')) return;
             let hoje = new Date().toISOString().split('T')[0];
-            storeData = gerarStoreSchedule(hoje, 90, folgasData);
-            bathroomData = gerarBathroomSchedule(hoje, 26, folgasData);
-            let diaSemana = new Date().getDay();
-            let diff = (6 - diaSemana + 7) % 7 || 7;
-            let primeiroSabado = new Date();
-            primeiroSabado.setDate(new Date().getDate() + diff);
-            let start = primeiroSabado.toISOString().split('T')[0];
-            lunchData = gerarLunchSchedule(start, folgasData);
+            saturdayData = gerarSaturdaySchedule(hoje, 26);
             salvarDados(); renderTables();
         };
 
-        // Inicialização
+        // ==================== INICIALIZAÇÃO ====================
         carregarDados();
     </script>
 </body>
